@@ -13,20 +13,29 @@ Open the file:
 
 The below patch will verify the password is at least 8 characters long, and contains at least one lower, one upper, one number and one of `-_`. Change the code to suit your requirement. 
 
-      $ diff -Naur changepass changepass1
-      --- changepass	2016-04-04 10:25:48.000000000 +0200
-      +++ changepass1	2016-04-04 10:18:11.000000000 +0200
-      @@ -71,6 +71,43 @@
+      $ diff -Naur changepass-orig changepass
+      --- changepass-orig	2016-04-04 10:41:35.000000000 +0200
+      +++ changepass	2016-04-04 10:48:29.000000000 +0200
+      @@ -71,6 +71,54 @@
            <link rel="stylesheet" type="text/css" href="${cssurl}">
            <fmt:message key="favIconUrl" var="favIconUrl"/>
            <link rel="SHORTCUT ICON" href="<c:url value='${favIconUrl}'/>">
       +   <script type="text/javascript">
       +   function validateForm() {
       +      var password = document.getElementById('confirm').value;
+      +      var newPassword = document.getElementById('newPassword').value;
+      +      
+      +      if (password !== newPassword)
+      +      {
+      +         document.getElementById('messageDiv').innerHTML = 'New passwords do not match';
+      +         document.getElementById('submitBtn').style.display = "none";
+      +         return;      
+      +      }
+      +      
       +      var regexp = /^[a-zA-Z0-9-_]+$/;
       +      if (password.search(regexp) == -1)
       +      {
-      +         console.log('Invalid character in password');
+      +         document.getElementById('messageDiv').innerHTML = 'Invalid character in password';
       +         document.getElementById('submitBtn').style.display = "none";
       +         return;
       +      }
@@ -48,10 +57,12 @@ The below patch will verify the password is at least 8 characters long, and cont
       +      
       +      if(score < 4)
       +      {
-      +         console.log('Password does not meet criteria');
+      +         
+      +         document.getElementById('messageDiv').innerHTML = 'Password does not meet criteria';
       +         document.getElementById('submitBtn').style.display = "none";
       +         return;
       +      }
+      +      document.getElementById('messageDiv').innerHTML = '';
       +      document.getElementById('submitBtn').style.display = "block";
       +
       +   }
@@ -60,7 +71,7 @@ The below patch will verify the password is at least 8 characters long, and cont
        </head>
        <body <c:if test="${successfullLogin ne 'true'}">
                onload="document.changePassForm.password.focus();"
-      @@ -118,12 +155,12 @@
+      @@ -118,13 +166,13 @@
                                    <tr>
                                        <td class='zLoginLabelContainer'><label for="confirm"><fmt:message key="confirm"/>:</label></td>
                                        <td class='zLoginFieldContainer'>
@@ -71,10 +82,12 @@ The below patch will verify the password is at least 8 characters long, and cont
                                    <tr>
                                        <td></td>
       -                                <td><input type=submit class='zLoginButton'
+      -                                                     value="<fmt:message key="changePassword"/>"/></td>
       +                                <td><input type=submit id="submitBtn" class='zLoginButton' style="display:none"
-                                                            value="<fmt:message key="changePassword"/>"/></td>
+      +                                                     value="<fmt:message key="changePassword"/>"/><div id="messageDiv">Submit button appears after you<br> have chosen a correct password.</div></td>
                                    </tr>
                                </table>
+                           </form>
       
 
 You can also download the patch here:
