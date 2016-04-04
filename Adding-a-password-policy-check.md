@@ -11,7 +11,7 @@ Open the file:
 
     /opt/zimbra/jetty-distribution-9.1.5.v20140505/webapps/zimbra/h/changepass
 
-And apply a patch like:
+The below patch will verify the password is at least 8 characters long, and contains at least one lower, one upper, one number and one of `-_`. Change the code to suit your requirement. 
 
       $ diff -Naur changepass changepass1
       --- changepass	2016-04-04 10:25:48.000000000 +0200
@@ -76,3 +76,7 @@ And apply a patch like:
                                    </tr>
                                </table>
       
+
+You can also download the patch here:
+
+* https://raw.githubusercontent.com/Zimbra-Community/ADPassword/master/patches/changepass
