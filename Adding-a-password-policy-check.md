@@ -2,7 +2,7 @@
 
 By default Zimbra does NOT enforce a password policy when configured to use External Authentication such as Active Directory.
 
-This means that Zimbra will allow a user to choose a password, that is NOT allowed in the policy of the active directory server. The request with the violating password is sent to the AD server, that will return an LDAP error and Zimbra will show the user `A network error has occurred` message.
+This means that Zimbra will allow a user to choose a password, that is NOT allowed in the policy of the active directory server. The request with the violating password is sent to the AD server, that will return an LDAP error and Zimbra will show the user `A network service error has occurred.` message.
 
 
 As this is not very intuitive, one can patch the `changepass` jsp file to include some form validation, and prevent the most common errors users make when choosing a password. So this patch is for user convenience not security. The patch will hide the `Change password` button as long as the password does not meet the complexity requirement.
