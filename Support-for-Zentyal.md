@@ -2,7 +2,7 @@
 
 Support for Zentyal is provided via an alternative binary.
 
-      ADPassword/src/it/iknowconsulting/adpassword/ADConnection.java
+      In the file: ADPassword/src/it/iknowconsulting/adpassword/ADConnection.java
       ldapContext.modifyAttributes("cn=" + username + "," + authLdapSearchBase, mods);
       is changed to:
       ldapContext.modifyAttributes("cn=" + username + " " + username + "," + authLdapSearchBase, mods);
