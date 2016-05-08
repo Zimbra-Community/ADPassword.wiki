@@ -12,4 +12,4 @@ The alternative binary is here:
 
 [https://github.com/Zimbra-Community/ADPassword/releases/download/0.0.2/ADPassword-for-Zentyal.zip](https://github.com/Zimbra-Community/ADPassword/releases/download/0.0.2/ADPassword-for-Zentyal.zip)
 
-You must unzip it before use.
+You must unzip it before use. Then you can follow the normal README.md for installation.
