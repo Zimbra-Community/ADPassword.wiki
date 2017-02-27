@@ -9,7 +9,7 @@ As this is not very intuitive, one can patch the `changepass` jsp file to includ
 
 Open the file:
 
-    /opt/zimbra/jetty-distribution-9.1.5.v20140505/webapps/zimbra/h/changepass
+    /opt/zimbra/jetty/webapps/zimbra/h/changepass
 
 The below patch will verify the password is at least 8 characters long, and contains at least one lower, one upper, one number and one of `-_`. Change the code to suit your requirement. 
 
