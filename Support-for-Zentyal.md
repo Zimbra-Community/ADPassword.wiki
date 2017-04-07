@@ -1,5 +1,7 @@
 # Support for Zentyal
 
+## This page is deprecated, the latest release jar, should support Zentyal out of the box.
+
 Support for Zentyal is provided via an alternative binary.
 
 The alternative binary is here:
